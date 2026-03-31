@@ -1,0 +1,78 @@
+{
+  "name": "victorcrm",
+  "version": "1.0.0",
+  "description": "Full-featured free CRM — Salesforce & Pipedrive competitor. Bilingual PT/EN.",
+  "main": "main.js",
+  "author": {
+    "name": "VictorCRM",
+    "email": "victorgvarantes@gmail.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --win --mac --linux"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.victorcrm.app",
+    "productName": "VictorCRM",
+    "copyright": "Copyright © 2024 VictorCRM",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "app/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "app/icons/icon.ico",
+      "uninstallerIcon": "app/icons/icon.ico",
+      "installerHeaderIcon": "app/icons/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VictorCRM",
+      "license": "LICENSE.txt"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "app/icons/icon.icns",
+      "category": "public.app-category.business",
+      "darkModeSupport": true
+    },
+    "dmg": {
+      "title": "VictorCRM Installer",
+      "background": "app/icons/dmg-background.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "app/icons/icon.png",
+      "category": "Office"
+    }
+  }
+}
