@@ -1,6 +1,6 @@
 # 🚀 VictorCRM — Full Package
 
-> **Free, private, bilingual CRM — Salesforce & Pipedrive competitor**  
+> **Free, private, bilingual CRM competitor**  
 > **CRM completo, gratuito, privado e bilingue — PT/EN**
 
 ---
